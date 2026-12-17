@@ -60,33 +60,36 @@
 
   /* ------------------------------------------------------------ board */
 
-  --panel-top: #1a1712;
-  --panel-bottom: #0d0b09;
-  --panel-edge: rgba(201, 168, 106, 0.3);
-  --panel-casing: #16130f;
-  --panel-inlay: rgba(201, 168, 106, 0.17);
+  /* Black lacquer, warmed towards umber so it reads as a material, not a
+     screen; the light pools faintly at the top where the pearl waits. */
+  --panel-top: #16120d;
+  --panel-bottom: #080706;
+  --panel-glow: rgba(222, 186, 120, 0.11);
+  --ray: rgba(226, 196, 136, 0.06);
+  --bezel: rgba(214, 184, 124, 0.42);
+  --bezel-inner: rgba(214, 184, 124, 0.2);
 
-  --wordmark: rgba(201, 168, 106, 0.4);
-  --wordmark-shadow: rgba(0, 0, 0, 0.7);
+  --wordmark: #cfb27a;
 
-  --groove: #060504;
-  --groove-floor: #171310;
-  --groove-sheen: rgba(201, 168, 106, 0.34);
+  /* Channels are inlaid: a fine gold rim either side of a black core. */
+  --groove: #050403;
+  --groove-edge: #b39256;
+  --groove-sheen: rgba(236, 206, 146, 0.2);
 
-  --peg-hi: #f3e0b4;
-  --peg: #b8975c;
-  --peg-lo: #63502c;
-  --peg-ring: rgba(0, 0, 0, 0.6);
+  --peg-hi: #fff5da;
+  --peg: #d3b170;
+  --peg-lo: #6b5226;
 
-  --well-top: #090807;
-  --well-bottom: #15120e;
-  --well-edge: rgba(201, 168, 106, 0.14);
-  --bin-text: rgba(240, 233, 220, 0.45);
-  --bin-text-won: #fff8e8;
+  --well: #030202;
+  --cup-rim: rgba(214, 184, 124, 0.62);
+  --bin-text: rgba(240, 228, 205, 0.66);
 
-  --ball-hi: #fffaef;
-  --ball: #d6cfc0;
-  --ball-lo: #83796b;
-  --ball-edge: rgba(0, 0, 0, 0.45);
+  /* A white pearl, with a lilac orient on its shaded side. */
+  --ball-hi: #ffffff;
+  --ball: #f3ede2;
+  --ball-lo: #c8bca8;
+  --ball-edge: #857862;
+  --ball-iris: #d7c1ea;
   --ball-spec: #ffffff;
+  --ball-shadow: rgba(0, 0, 0, 0.6);
 }

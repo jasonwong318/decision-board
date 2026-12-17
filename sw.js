@@ -16,7 +16,7 @@
  * precache covers the whole app.
  */
 
-const VERSION = 'decision-board-v6';
+const VERSION = 'decision-board-v7';
 
 const ASSETS = [
   '.',

@@ -21,6 +21,12 @@ const SETTLE_MS = 240;
 const APPROACH_MS = 200;
 const WEAVE_MS = 700;
 const SETTLE_RISE = 9; // how far the ball rebounds out of the well, in view units
+/**
+ * The classic maze is rolled rather than forked: one stage can be a hop to the
+ * centre hole or the long way round a hairpin, so it is timed by distance.
+ */
+const ROLL_BASE_MS = 150;
+const ROLL_MS_PER_UNIT = 0.78;
 
 export function prefersReducedMotion() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -46,6 +52,14 @@ function settleOffset(t) {
  * by vertex index would make the ball crawl through the stubs and jump the
  * diagonal. Measuring real distance keeps the speed even.
  */
+function lengthOf(points) {
+  let total = 0;
+  for (let i = 0; i < points.length - 1; i++) {
+    total += Math.hypot(points[i + 1].x - points[i].x, points[i + 1].y - points[i].y);
+  }
+  return total;
+}
+
 function pointAt(points, t) {
   if (points.length === 1) return points[0];
 
@@ -113,6 +127,7 @@ export function animateBall(ball, route, opts = {}) {
         case 'approach': return APPROACH_MS;
         case 'weave': return WEAVE_MS;
         case 'fall': return DROP_STAGE_MS;
+        case 'roll': return ROLL_BASE_MS + lengthOf(route.stages[i]) * ROLL_MS_PER_UNIT;
         default:
           // Later forks run slightly quicker, so the ball reads as accelerating.
           return FORK_STAGE_MS * (1 - (i / stageCount) * 0.35) + FORK_PAUSE_MS;

@@ -5,8 +5,9 @@ and take the answer it lands on. Works offline, no build step, no dependencies.
 
 It ships as two boards, and you pick one before you start:
 
-- **Classic** — the red 40×40cm "DECISION" toy, with its three printed outcomes
-  ✕ / ↻ / ✓ and its bias faithfully reproduced.
+- **Classic** — the red 40×40cm "DECISION" toy, its maze traced from a
+  photograph of the panel, with its three printed outcomes ✕ / ↻ / ✓ and its
+  bias faithfully reproduced.
 - **Evolved** — the same idea with the maths fixed: 2–5 options of your own,
   every one exactly as likely as the others.
 
@@ -14,11 +15,12 @@ It ships as two boards, and you pick one before you start:
 
 ## Why the physical board is not fair, and the evolved one is
 
-The toy is a Galton board: paths **merge**, because going left-then-right lands
-you in the same place as right-then-left. That makes landing slots follow a
-binomial distribution — the middle slot is far more likely than the edges. And
-for 3 or 5 options there is provably no way to carve binomial weights into equal
-groups at all.
+On the toy, paths **merge**: going round one way and coming back lands you in
+the same hole as going round the other. Once paths merge, landing slots stop
+being equally likely — on the photographed panel the middle pocket takes half of
+every drop (see below), and on a plain Galton board the slots follow a binomial
+distribution. For 3 or 5 options there is provably no way to carve binomial
+weights into equal groups at all.
 
 Here the channels **never merge after a split**. With depth `d` there are `2^d`
 exits and every root-to-exit path has probability exactly `1/2^d`, so the exits
@@ -69,9 +71,14 @@ Worst-case share held by any one bin once the first fork has been taken:
 Fairness is untouched, and that is the whole reason for using a permutation:
 bit reversal is a bijection, so every exit still has probability exactly
 `1/2^depth` and every bin still owns exactly as many paths as it owns slots.
-The channels **cross**; they still never merge, and the drawing says so — a
-strand passing over another carries a bridge in the panel's own colour, with
-the groove beneath running visibly on underneath it.
+The channels **cross**; they still never merge, and the drawing says so. The
+band is drawn as a plain weave: every crossing strand runs at one shared angle,
+so the crossings form a lattice rather than a tangle, and over and under
+alternate along every strand. A painter's order cannot do that — whatever is
+drawn last is on top everywhere — so `layout.js` finds every crossing and
+two-colours them so consecutive crossings along a strand always disagree, and
+`render.js` re-lays the top strand at each one on a bridge cut from the panel's
+own lacquer, with the groove beneath visibly running on underneath.
 
 `test/fairness.mjs` asserts both halves of that: the weave is a bijection, and
 no single fork leaves any bin above 55%. The second assertion would have failed
@@ -79,31 +86,40 @@ on the old board, which is the point of having it.
 
 ## The classic board keeps its bias
 
-Classic mode is not the evolved board in a red skin — it is a different draw.
-`js/classic.js` makes the channels merge the way the milled slots do, and the
-difference between the two boards is one line: the evolved board reads the fork
-bits as a binary number, the classic one *sums* them. A binary number is unique
-per path; a sum is not, so "left then right" and "right then left" land in the
-same slot.
+Classic mode is not the evolved board in a red skin — it is a different draw,
+over a different object. The panel is traced from a photograph of the toy: one
+milled maze of twelve rows, each row a zigzag of four tilted slots running the
+full width, joined in pairs by a hairpin bend at either edge. Holes drop the
+ball from row to row, alternating between the centre column and the two inner
+ones. A short slot at the top takes the ball in from a loading pill; a channel
+along the bottom carries it to one of three pockets.
 
-Six rows of forks therefore give binomial weights of 1 : 6 : 15 : 20 : 15 : 6 : 1
-out of 64, and the toy's three printed slots come out at:
+The tilt is what makes it a machine rather than a drawing. Along every row the
+columns alternate between peaks and valleys, and every hole is in a valley. A
+ball on a peak rolls off one way or the other — that is a fork, and a true 50/50
+— then rolls downhill to the hole it lands on. `js/classic.js` walks exactly
+that maze, and the animation follows the very stops the walk took, so the ball
+can never leave a slot that is drawn.
 
-| Slot | Exits | Chance |
-|:-----|------:|-------:|
-| ✕ no | 3 | 34.375% |
-| ↻ again | 1 | 31.25% |
-| ✓ yes | 3 | 34.375% |
+Paths merge — round a hairpin and back, or across the middle and back, both
+arrive at the same hole — and the bias turns out to live entirely in the last
+row. ↻ sits in the valley between both final drops, so it catches half of every
+ball whatever the maze above did, while ✕ and ✓ can each be reached from one
+side only:
 
-Yes and no are symmetric, which is the part the toy gets right. The middle slot
-is one seventh of the board's width and takes nearly a third of every drop,
-which is the part it does not — on the evolved board the same three outcomes put
-"go again" at 12.5%. The fairness panel shows both numbers side by side.
+| Pocket | Reached from | Chance |
+|:-------|:-------------|-------:|
+| ✕ no | the left drop | 25% |
+| ↻ again | both drops | 50% |
+| ✓ yes | the right drop | 25% |
 
-Two caveats about the reproduction. The maths is the physical board's maths, and
-tested as such. The *maze* is drawn as a full-panel lattice on a fixed grid —
-the right family of shape and the right silhouette, but not a slot-for-slot
-tracing of any particular panel, which a photograph cannot settle.
+Yes and no are symmetric, which is the part the toy gets right. The middle
+pocket is one of three and takes half of every drop, which is the part it does
+not — on the evolved board the same three outcomes put "go again" at 12.5%. The
+fairness panel shows both numbers side by side.
+
+The maths assumes every fork is a fair 50/50, as it is here. A real ball on a
+real board, tilted by a real hand, is not obliged to agree.
 
 ## Verifying those claims
 
@@ -121,6 +137,24 @@ is a bijection, and that the bins tile the row with no gaps or overlaps. Part 2
 then drives the real `drop()` through 1,000,000 draws with the real crypto bit
 source and chi-square tests the result, which is what would catch an off-by-one
 between the RNG and the exit mapping.
+
+## The two boards are drawn as two objects
+
+The evolved board is an instrument: black lacquer with its channels inlaid in
+gold — a fine rim either side of a black core — a gold stud at every fork, and a
+pearl for a ball, waiting in a setting at the top. A sunburst of rays runs from
+that release point to the bezel at a whisper of opacity, the way the finish on a
+watch dial does. The forks part as smooth wishbones; the weave below is a
+lattice; the outcomes land in open hairline cups with each letter set in a
+Didone beneath a jewel of its colour. Everything on it is a hairline except the
+pearl, which is the point. In Ivory the same instrument is fired as porcelain,
+its channels engraved in ink and the pearl a black one.
+
+The classic board is the toy, and every value in `css/board-classic.css` was
+sampled from the photograph: a warm red lit from the top left, cuts that show a
+grey plate rather than black, a lighter lip on each cut's lower edge where the
+light catches it, bottle-shaped pockets, a plain roman DECISION, and ✕ ↻ ✓
+painted on as brush strokes rather than set as type.
 
 ## The drop is a ceremony
 
@@ -170,11 +204,11 @@ css/tokens.css        type, space, radii and motion — shared by both themes
 css/base.css          structure and components
 css/theme-ritual.css  "Ritual" — obsidian and brass, the default
 css/theme-ivory.css   "Ivory" — paper and ink, for daylight
-css/board-classic.css the classic panel's material — red lacquer and brass
+css/board-classic.css the classic panel's material — red paint, grey cuts, steel
 js/tree.js            evolved board: shapes, exit -> option mapping, drop()
-js/classic.js         classic board: merging channels, binomial slots
+js/classic.js         classic board: the photographed maze and its walk
 js/rng.js             crypto-backed fair bit source
-js/layout.js          geometry: node positions, grooves, the weave, ball route
+js/layout.js          geometry: grooves, the weave and its crossings, ball routes
 js/render.js          draws the SVG board
 js/animate.js         walks the ball along the route
 js/state.js           options, persistence, share links
@@ -188,8 +222,9 @@ tools/make-icons.py   regenerates icons/ (needs Pillow)
 
 ## Features
 
-- Two boards — Classic (✕ / ↻ / ✓, biased like the toy) and Evolved (2–5
-  options of your own, exactly fair) — chosen before each board is built
+- Two boards — Classic (✕ / ↻ / ✓, the photographed maze, biased like the
+  toy) and Evolved (2–5 options of your own, exactly fair) — chosen before each
+  board is built
 - Optional question, bilingual UI (繁體中文 / English)
 - Two themes: Ritual (obsidian and brass) and Ivory (paper and ink)
 - Installable and fully offline after first load

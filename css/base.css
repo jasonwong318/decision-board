@@ -208,8 +208,11 @@ button:disabled { cursor: default; opacity: 0.45; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* The one node two channels arrive at — the whole argument, in one dot. */
+/* The one pocket both last drops can reach — the whole argument, in one dot. */
 .mode-thumb-merge { fill: var(--accent); }
+.mode-thumb-pocket { fill: var(--accent-quiet); }
+/* The maze has more lines in the same box than the tree, so they are finer. */
+#btn-mode-classic .mode-thumb-line { stroke-width: 1.7; }
 
 /* A grid's auto rows stretch to fill a taller container, which would space the
    tag, name and description apart instead of stacking them. */
@@ -453,76 +456,87 @@ button:disabled { cursor: default; opacity: 0.45; }
 
 /* --------------------------------------------------------- board SVG */
 
-.board-panel { fill: url(#db-panel); stroke: var(--panel-edge); stroke-width: 1.5; }
-.board-inlay { fill: none; stroke: var(--panel-inlay); stroke-width: 1; }
+/* The evolved board's material. Everything is a hairline except the pearl. */
+.board-panel { fill: url(#db-panel); stroke: var(--bezel); stroke-width: 1.5; }
+.board-glow { fill: url(#db-glow); pointer-events: none; }
+.board-bezel { fill: none; stroke: var(--bezel-inner); stroke-width: 1; }
+.soleil { fill: none; stroke: var(--ray); stroke-width: 1.2; pointer-events: none; }
 
 .board-wordmark {
   fill: var(--wordmark);
-  font-family: var(--font-ui);
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: 0.42em;
+  font-family: var(--font-didone);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.56em;
 }
-.board-wordmark-shadow { fill: var(--wordmark-shadow); }
-.board-rule { stroke: var(--panel-inlay); stroke-width: 1; }
+.board-rule { stroke: var(--bezel-inner); stroke-width: 1; }
+.board-lozenge { fill: var(--wordmark); }
 
 .channel { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.channel-cut { stroke: var(--groove); stroke-width: var(--groove-w, 30); }
-.channel-floor { stroke: var(--groove-floor); stroke-width: var(--floor-w, 22); }
-.channel-sheen {
-  stroke: var(--groove-sheen);
-  stroke-width: calc(var(--floor-w, 22) * 0.16);
-  opacity: 0.5;
-}
+.channel-edge { stroke: var(--groove-edge); stroke-width: var(--groove-w, 18); }
+.channel-core { stroke: var(--groove); stroke-width: calc(var(--groove-w, 18) - 3.4); }
+.channel-sheen { stroke: var(--groove-sheen); stroke-width: 1.1; }
 
-/* A bridge: panel-coloured, wider than the cut, so the channel it passes over
-   visibly continues underneath instead of appearing to join it. */
-.weave-casing {
-  stroke: var(--panel-casing);
-  stroke-width: calc(var(--groove-w, 30) + 13);
-}
+/* A bridge, cut from the panel itself: the same gradients in the same space,
+   so the strand underneath visibly breaks off and runs on beneath it. */
+.weave-bridge { stroke: url(#db-panel); stroke-width: calc(var(--groove-w, 18) + 8); }
+.weave-bridge-glow { stroke: url(#db-glow); stroke-width: calc(var(--groove-w, 18) + 8); }
+/* Butt ends on the rims, so a strand meets the channel it continues without a
+   gold cap across it; round ends on the core, so the two cores overlap and no
+   antialiased seam shows where they meet. */
+.weave .channel { stroke-linecap: butt; }
+.weave .channel-core, .weave .channel-sheen { stroke-linecap: round; }
 
+.chaton-seat { fill: var(--groove); }
+.chaton-rim { fill: none; stroke: var(--groove-edge); stroke-width: 1.8; }
+.chaton-rim-outer { stroke: var(--bezel-inner); stroke-width: 1; }
+
+.peg-seat { fill: var(--groove); }
 .peg-body { fill: url(#db-peg); }
-.peg-ring { fill: none; stroke: var(--peg-ring); stroke-width: 1; }
 
 .peg {
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 420ms var(--ease-ritual), filter 420ms ease;
 }
-.peg.is-struck { transform: scale(1.5); filter: brightness(1.9) saturate(1.2); transition-duration: 90ms; }
+.peg.is-struck { transform: scale(1.6); filter: brightness(1.5) drop-shadow(0 0 6px var(--peg)); transition-duration: 90ms; }
 
 .bin-bloom { fill: var(--bin-color); opacity: 0; transition: opacity var(--dur-reveal) ease; }
-.bin-well { fill: url(#db-well); stroke: var(--well-edge); stroke-width: 1; }
-.bin-plate { fill: var(--bin-color); opacity: 0.34; transition: opacity var(--dur-reveal) ease; }
+.bin-well { fill: url(#db-well); }
+.bin-fill { fill: url(#db-cup-fill); opacity: 0; transition: opacity var(--dur-reveal) ease; }
+.bin-rim {
+  fill: none;
+  stroke: var(--cup-rim);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--dur-reveal) ease;
+}
+.bin-jewel { fill: var(--bin-color); }
 .bin-label {
   fill: var(--bin-text);
-  font-family: var(--font-display);
-  font-size: 30px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-didone);
+  font-size: 38px;
   transition: fill var(--dur-reveal) ease;
 }
 
 .bin { transition: opacity var(--dur-reveal) ease; }
-.bins.has-winner .bin { opacity: 0.32; }
+.bins.has-winner .bin { opacity: 0.3; }
 .bins.has-winner .bin.is-won { opacity: 1; }
 
-.bin.is-won .bin-bloom { opacity: 0.5; }
-.bin.is-won .bin-plate { opacity: 1; }
-.bin.is-won .bin-well { stroke: var(--bin-color); stroke-width: 2; }
-.bin.is-won .bin-label { fill: var(--bin-text-won); }
+.bin.is-won .bin-bloom { opacity: 0.36; }
+.bin.is-won .bin-fill { opacity: 1; }
+.bin.is-won .bin-rim { stroke: var(--bin-color); }
+.bin.is-won .bin-label { fill: var(--bin-color); }
 
-.ball {
-  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.55));
-  opacity: 0;
-  transition: opacity 260ms ease;
-}
-.ball-body { fill: url(#db-ball); stroke: var(--ball-edge); stroke-width: 1; }
-.ball-spec { fill: var(--ball-spec); opacity: 0.85; }
-.app.is-rolling .ball, .app.is-settled .ball { opacity: 1; }
+/* The ball is always on the board: before a drop it waits in its setting. */
+.ball { filter: drop-shadow(0 5px 6px var(--ball-shadow)); }
+.ball-body { fill: url(#db-ball); }
+.ball-iris { fill: url(#db-iris); }
+.ball-spec { fill: var(--ball-spec); opacity: 0.92; }
 
 /* The charge: two rings breathe out of the release point before the drop. */
-.entry-pulse { opacity: 0; }
+.entry-pulse { opacity: 0; pointer-events: none; }
 .entry-pulse circle {
   fill: none;
   stroke: var(--accent);
