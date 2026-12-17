@@ -65,11 +65,12 @@ const STRINGS = {
     'fair.exits': '{n} 個出口 · {d} 層分叉 · 通道永不匯合',
     'fair.classicTitle': '點解實物板唔公平？',
     'fair.classicBody':
-      '實物板嘅通道分叉之後會再匯合 —— 「先左後右」同「先右後左」會跌落同一個位。' +
-      '咁樣落格機率就變成二項分佈，中間格遠比兩邊容易中。' +
-      '呢度冇修正過佢：每個分叉一樣係真正 50 / 50（用 crypto.getRandomValues），' +
-      '偏差純粹嚟自塊板本身嘅結構。',
-    'fair.classicExits': '{n} 個出口 · {d} 行分叉 · 通道會匯合',
+      '實物板係一條連續嘅迷宮：每行坑道有高有低，珠仔喺高位揀左或右，滾到低位就跌落下一行。' +
+      '唔同路線會再匯合 —— 繞個彎定穿過中間，都可能跌入同一個窿。' +
+      '偏差全部喺最底一行：「重來」夾喺最後兩個落點中間，兩邊都入得，所以永遠食走一半；' +
+      '「唔好」同「好」各自只得一邊入得。呢度冇修正過佢：每個分叉一樣係真正 50 / 50' +
+      '（用 crypto.getRandomValues），偏差純粹嚟自塊板本身。',
+    'fair.classicExits': '{r} 行坑道 · 左右各 {p} 個迴彎 · 通道會匯合',
     'fair.classicCompare': '同樣三個結果，進化版嘅「重來」只係 {p} —— 分別就喺匯唔匯合。',
     'fair.tableOutcome': '結果',
     'history.title': '之前嘅決定',
@@ -154,12 +155,15 @@ const STRINGS = {
     'fair.exits': '{n} exits · {d} rows of forks · channels never merge',
     'fair.classicTitle': 'Why the physical board is not fair',
     'fair.classicBody':
-      'On the real board the channels merge again after a split — "left then right" '
-      + 'lands in the same place as "right then left". That makes the landing slots '
-      + 'follow a binomial distribution, so the middle is far likelier than the edges. '
-      + 'Nothing here corrects it: every fork is still a true 50/50 drawn from '
+      'The real board is one continuous maze. Each row of slots rises and falls: on a '
+      + 'high point the ball rolls one way or the other, and it drops through the hole '
+      + 'at the low point it reaches. Routes merge again — round a hairpin or across the '
+      + 'middle, two balls can arrive at the same hole. The bias lives entirely in the '
+      + 'last row: "go again" sits between the two final drops and can be reached from '
+      + 'both, so it always takes half, while no and yes can each be reached from one '
+      + 'side only. Nothing here corrects it: every fork is still a true 50/50 drawn from '
       + 'crypto.getRandomValues, and the bias comes entirely from the board itself.',
-    'fair.classicExits': '{n} exits · {d} rows of forks · channels merge',
+    'fair.classicExits': '{r} rows of slots · {p} hairpins a side · channels merge',
     'fair.classicCompare':
       'Same three outcomes on the evolved board put "go again" at just {p} — merging is the whole difference.',
     'fair.tableOutcome': 'Outcome',

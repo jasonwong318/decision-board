@@ -60,33 +60,35 @@
 
   /* ------------------------------------------------------------ board */
 
-  --panel-top: #fffdf7;
-  --panel-bottom: #e9e4d8;
-  --panel-edge: rgba(48, 38, 24, 0.18);
-  --panel-casing: #f4f0e6;
-  --panel-inlay: rgba(48, 38, 24, 0.1);
+  /* Porcelain: the same instrument fired white, its channels engraved in ink
+     the way a banknote is, with the studs still in gold. */
+  --panel-top: #fffdf8;
+  --panel-bottom: #efe9dc;
+  --panel-glow: rgba(255, 255, 255, 0.75);
+  --ray: rgba(70, 52, 26, 0.04);
+  --bezel: rgba(48, 38, 24, 0.3);
+  --bezel-inner: rgba(138, 106, 44, 0.32);
 
-  --wordmark: rgba(48, 38, 24, 0.3);
-  --wordmark-shadow: rgba(255, 255, 255, 0.8);
+  --wordmark: #8a6a2c;
 
-  --groove: #d5cec0;
-  --groove-floor: #e6e1d5;
+  --groove: #f1ebdf;
+  --groove-edge: #3b3125;
   --groove-sheen: rgba(255, 255, 255, 0.9);
 
-  --peg-hi: #ffffff;
-  --peg: #c3b799;
-  --peg-lo: #8d8168;
-  --peg-ring: rgba(48, 38, 24, 0.22);
+  --peg-hi: #fff7de;
+  --peg: #c7a057;
+  --peg-lo: #74561f;
 
-  --well-top: #ddd7c8;
-  --well-bottom: #eae5da;
-  --well-edge: rgba(48, 38, 24, 0.14);
-  --bin-text: rgba(36, 29, 19, 0.45);
-  --bin-text-won: #241d13;
+  --well: #e4dccb;
+  --cup-rim: rgba(42, 34, 24, 0.62);
+  --bin-text: rgba(36, 29, 19, 0.62);
 
-  --ball-hi: #6e6455;
-  --ball: #3a332a;
-  --ball-lo: #1a160f;
-  --ball-edge: rgba(0, 0, 0, 0.35);
-  --ball-spec: rgba(255, 255, 255, 0.75);
+  /* A black pearl, with a green orient. */
+  --ball-hi: #a3a9ac;
+  --ball: #3b3f43;
+  --ball-lo: #16181a;
+  --ball-edge: #0a0b0c;
+  --ball-iris: #6f9a84;
+  --ball-spec: rgba(255, 255, 255, 0.88);
+  --ball-shadow: rgba(40, 30, 16, 0.35);
 }

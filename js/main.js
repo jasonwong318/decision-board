@@ -202,7 +202,7 @@ async function dropBall() {
   // The draw happens here, before a single pixel moves — everything below is a
   // replay, which is why skipping it cannot change the outcome.
   const result = isClassic() ? classicDrop() : drop(currentOptions.length);
-  const route = isClassic() ? classicRoute(result.bits) : ballRoute(currentOptions.length, result.bits);
+  const route = isClassic() ? classicRoute(result) : ballRoute(currentOptions.length, result.bits);
 
   placeBall(board.ball, board.layout.entry.x, board.layout.entry.y);
   if (!prefersReducedMotion()) await wait(CHARGE_MS);
@@ -277,7 +277,7 @@ function renderOdds() {
 }
 
 function renderClassicOdds() {
-  const { bins, exits, rows } = classicProbabilities();
+  const { bins, rows, pairs } = classicProbabilities();
   const head = `<tr><th>${t('fair.tableOutcome')}</th><th>${t('fair.tableChance')}</th></tr>`;
   const body = bins.map((bin) => (
     `<tr${bin.kind === 'again' ? ' class="odds-retry"' : ''}>` +
@@ -287,7 +287,7 @@ function renderClassicOdds() {
   ));
 
   $('odds-table').innerHTML = [head, ...body].join('');
-  $('fair-exits').textContent = t('fair.classicExits', { n: exits, d: rows });
+  $('fair-exits').textContent = t('fair.classicExits', { r: rows, p: pairs });
   // The evolved board's own two-option retry slot is the sharpest possible
   // control: same three outcomes, and the only difference is the merging.
   $('fair-compare').textContent = t('fair.classicCompare', { p: pct(probabilities(2).retry) });

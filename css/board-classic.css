@@ -1,69 +1,88 @@
 /**
- * The classic board's material: red panel, black milled slots, steel screws.
+ * The classic board's material: a red panel with its maze milled through to a
+ * grey plate, painted marks, and a steel ball.
  *
  * This is neither structure nor theme — it is the object. A physical panel is
  * red under any light, so these values do not change with Ritual or Ivory; only
  * the *page* around the board does.
  *
- * The slots are near-black rather than a dark red. On the real panel they are
- * cut clean through and read as black against the paint, and that contrast is
- * most of what makes the thing recognisable.
+ * Every value here was sampled from a photograph of the panel: the red is a
+ * warm, slightly orange one, lighter towards the top left where the light falls,
+ * and the cuts are grey rather than black — the backing plate shows through.
  */
 
 .app[data-mode="classic"] {
-  --panel-top: #d8253a;
-  --panel-bottom: #b4172a;
-  --panel-edge: rgba(48, 4, 10, 0.5);
-  --panel-inlay: rgba(255, 226, 220, 0.1);
+  --red-hi: #ef4a47;
+  --red: #e03c3f;
+  --red-lo: #c23034;
 
-  --wordmark: #1b0508;
-  --wordmark-shadow: rgba(255, 190, 180, 0.18);
+  /* The cut, from the outside in: a lighter lip on the lit lower edge, the
+     wall in shadow, the plate as a floor, and a sheen where it faces up. */
+  --cut-lip: #f2716c;
+  --cut-wall: #3b3c3a;
+  --cut-floor: #7a7b76;
+  --cut-sheen: #a8a8a2;
 
-  --groove: #16090b;
-  --groove-floor: #241014;
-  --groove-sheen: rgba(255, 150, 145, 0.12);
+  --classic-ink: #1e1214;
 
-  --peg-hi: #d9d2c6;
-  --peg: #8d8578;
-  --peg-lo: #3e3830;
-  --peg-ring: rgba(0, 0, 0, 0.55);
-
-  --bin-text: #1b0508;
-  --bin-text-won: #fff6e2;
-
-  --ball-hi: #fffaef;
-  --ball: #d6cfc0;
-  --ball-lo: #83796b;
-  --ball-edge: rgba(0, 0, 0, 0.42);
+  /* A polished steel ball: it has to read against grey, so it carries a
+     darker edge than the pearl and a cool reflection instead of an orient. */
+  --ball-hi: #ffffff;
+  --ball: #d5d8dc;
+  --ball-lo: #6c7178;
+  --ball-edge: #2c2f34;
+  --ball-iris: #9db6cc;
   --ball-spec: #ffffff;
+  --ball-shadow: rgba(40, 0, 6, 0.55);
 }
 
-/* The object is square — 40 × 40 — not portrait like the evolved board. */
-.app[data-mode="classic"] .board-wrap { aspect-ratio: 1; max-width: 460px; }
-
-/* The wordmark is printed, not engraved: bigger, barely tracked, black. */
-.app[data-mode="classic"] .board-wordmark {
-  font-size: 40px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+/* The object is square — 40 × 40 — not portrait like the evolved board, and it
+   sits on the page as a thing with weight. */
+.app[data-mode="classic"] .board-wrap {
+  aspect-ratio: 1;
+  max-width: 460px;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.42));
+}
+.app[data-mode="classic"].is-ceremony .board-wrap {
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 46px var(--accent-halo));
 }
 
-/* ✕ ↻ ✓ are painted on the bare panel below the screws. */
-.bin-glyph {
-  font-family: var(--font-ui);
-  font-size: 46px;
-  font-weight: 500;
-  letter-spacing: 0;
+.classic-panel { fill: url(#db-red); }
+.classic-sheen { fill: url(#db-red-sheen); pointer-events: none; }
+
+/* Printed in a plain roman, widely spaced, near-black — as it is on the panel. */
+.classic-wordmark {
+  fill: var(--classic-ink);
+  font-family: "Times New Roman", Times, "Liberation Serif", "Noto Serif", Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
 }
 
-/* The stops are printed pills, the same black as the slots. */
-.bin-stop { fill: var(--groove); }
-.entry-slot { pointer-events: none; }
+.cut-path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cut-lip .cut-path { stroke: var(--cut-lip); }
+.cut-lip .cut-shape { fill: var(--cut-lip); }
+.cut-wall .cut-path { stroke: var(--cut-wall); }
+.cut-wall .cut-shape { fill: var(--cut-wall); }
+.cut-floor .cut-path { stroke: var(--cut-floor); }
+.cut-floor .cut-shape { fill: var(--cut-floor); }
+.cut-sheen { opacity: 0.5; }
+.cut-sheen .cut-path { stroke: var(--cut-sheen); }
+.cut-sheen .cut-shape { fill: var(--cut-sheen); }
 
-/* Landing lights the mark and blooms warm around the pill it rests on. */
-.app[data-mode="classic"] .bin-bloom { fill: #ffcf6a; opacity: 0; }
-.app[data-mode="classic"] .bin.is-won .bin-bloom { opacity: 0.6; }
-.app[data-mode="classic"] .bin.is-won .bin-label { fill: var(--bin-text-won); }
-.app[data-mode="classic"] .bin.is-won .bin-stop { fill: #2a1206; }
+/* ✕ ↻ ✓ are painted on the bare panel below the pockets, in thin strokes. */
+.bin-mark {
+  fill: none;
+  stroke: var(--classic-ink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-.rivet { pointer-events: none; }
+/* Landing lights the pocket from inside and blooms warm around it. */
+.bin-classic .bin-bloom { fill: #ffd98a; }
+.bin-light { fill: #fff3d2; opacity: 0; transition: opacity var(--dur-reveal) ease; }
+.bin-classic.is-won .bin-bloom { opacity: 0.55; }
+.bin-classic.is-won .bin-light { opacity: 0.7; }
+
+.app[data-mode="classic"] .entry-pulse circle { stroke: #fff2dc; }

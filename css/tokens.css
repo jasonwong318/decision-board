@@ -19,6 +19,13 @@
     "Hiragino Mincho ProN", "Yu Mincho", "PMingLiU", "MingLiU",
     Georgia, "Times New Roman", serif;
 
+  /* High-contrast Didone for the board's engraving: the wordmark and the
+     letters under each cup. Where none is installed it falls back to the
+     display serif, which is still a serif, just a quieter one. */
+  --font-didone:
+    "Didot", "Bodoni 72", "Bodoni MT", "Bodoni Moda", "Libre Bodoni",
+    var(--font-display);
+
   --font-numeric: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
 
   /* An eyebrow is small, wide and quiet — it frames without competing. The
